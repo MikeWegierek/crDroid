@@ -1,0 +1,29 @@
+##########################
+###					###
+###	Alias Config	###
+### 	 25.07.21  	###
+###					###
+##########################
+
+alias c="clear"
+alias i="pkg install -y "
+alias v="cd ~/.vlt && su" 
+alias x="exit" 
+
+alias arc="startarch" 
+alias upkg="pkg update -y && pkg upgrade -y" 
+# alias wwg="wget --recursive --level=3 --convert-links --adjust-extension --page-requisites --no-parent --domains="
+alias vgs="su sh -c 'sh /data/data/com.termux/files/home/.vlt/getSettings.sh'"
+alias vss="su sh -c 'sh /data/data/com.termux/files/home/.vlt/setSettings.sh'"
+alias lss="lsa --group-directories-first -1 -F always --no-quotes --hyperlink -w 2 -A -A -s Filename --no-time --no-user --no-symlinks --git-ignore --ignore-glob --no-git --no-filesize --no-permissions -I '*.sample*' -I '*.so.[0-9].*' -I 'bin/' -T -L 4"
+
+#########################
+
+wwg() {
+  url="$1"
+  domain=$(echo "$url" | awk -F/ '{print $3}')
+  wget --recursive --level=3 --convert-links --adjust-extension --page-requisites --no-parent --domains="$domain" --directory-prefix="$domain" "$url"
+}
+
+#########################
+
